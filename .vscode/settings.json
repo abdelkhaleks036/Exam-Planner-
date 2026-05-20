@@ -1,0 +1,13 @@
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/c:\\xampp\\htdocs\\CV.aux": true,
+        "**/c:\\xampp\\htdocs\\CV.log": true,
+        "**/c:\\xampp\\htdocs\\CV.gz": true,
+        "**/c:\\xampp\\htdocs\\CV.out": true
+    }
+}
