@@ -84,7 +84,7 @@ $upcoming = $stmt->fetchAll();
         <nav class="sidebar-nav">
             <div class="nav-section">
                 <span class="nav-label">Principal</span>
-                <a href="dashboard.php" class="nav-item"><i class="fas fa-th-large"></i><span>Tableau de bord</span></a>
+                <a href="dashboard.php" class="nav-item"><i class="fa-solid fa-house"></i><span>Tableau de bord</span></a>
                 <a href="calendar.php" class="nav-item active"><i class="fas fa-calendar-alt"></i><span>Calendrier</span></a>
                 
             </div>
@@ -243,27 +243,43 @@ $upcoming = $stmt->fetchAll();
         const menuToggle = document.getElementById('menuToggle');
         const sidebarClose = document.getElementById('sidebarClose');
 
-        function openSidebar() { sidebar.classList.add('active'); overlay.classList.add('active'); }
-        function closeSidebar() { sidebar.classList.remove('active'); overlay.classList.remove('active'); }
+        function openSidebar() { if (sidebar) sidebar.classList.add('active'); if (overlay) overlay.classList.add('active'); }
+        function closeSidebar() { if (sidebar) sidebar.classList.remove('active'); if (overlay) overlay.classList.remove('active'); }
 
-        menuToggle.addEventListener('click', openSidebar);
-        sidebarClose.addEventListener('click', closeSidebar);
+        if (menuToggle) menuToggle.addEventListener('click', openSidebar);
+        if (sidebarClose) sidebarClose.addEventListener('click', closeSidebar);
         overlay.addEventListener('click', closeSidebar);
 
         // Theme
         const themeToggle = document.getElementById('themeToggle');
         const html = document.documentElement;
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        html.setAttribute('data-theme', savedTheme);
-        themeToggle.querySelector('i').className = savedTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        
+        if (themeToggle) {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            html.setAttribute('data-theme', savedTheme);
+            const themeIcon = themeToggle.querySelector('i');
+            if (themeIcon) {
+                themeIcon.className = savedTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+            }
 
-        themeToggle.addEventListener('click', () => {
-            const current = html.getAttribute('data-theme');
-            const next = current === 'light' ? 'dark' : 'light';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-            themeToggle.querySelector('i').className = next === 'light' ? 'fas fa-moon' : 'fas fa-sun';
-        });
+            themeToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                const current = html.getAttribute('data-theme');
+                const next = current === 'light' ? 'dark' : 'light';
+                
+                // Animation du bouton
+                themeToggle.style.transform = 'rotate(360deg)';
+                setTimeout(() => {
+                    themeToggle.style.transform = 'rotate(0deg)';
+                }, 300);
+                
+                html.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+                if (themeIcon) {
+                    themeIcon.className = next === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+                }
+            });
+        }
     </script>
 </body>
 </html>

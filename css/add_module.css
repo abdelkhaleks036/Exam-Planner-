@@ -426,3 +426,36 @@ body {
         padding: 24px 16px;
     }
 }
+.logo-img {
+    height: 63px;
+    width: auto;
+    object-fit: contain;
+       border-radius:50%;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.logo-img-footer {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+       border-radius: 50%;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.sidebar-close {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .sidebar-close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+    }
+}

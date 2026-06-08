@@ -1,0 +1,225 @@
+/* ============================================
+   AI Page Shared Styles
+   ============================================ */
+
+.hours-input {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.hours-input label {
+    display: block;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.hours-selector {
+    display: inline-flex;
+    gap: 0;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.hour-btn {
+    padding: 10px 22px;
+    border: none;
+    border-right: 1px solid #e2e8f0;
+    background: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: #64748b;
+    transition: all 0.2s;
+}
+
+.hour-btn:last-child { border-right: none; }
+.hour-btn:hover { background: #f1f5f9; color: #2563eb; }
+.hour-btn.active { background: #2563eb; color: white; }
+
+.notes-input {
+    margin-bottom: 24px;
+}
+
+.notes-input label {
+    display: block;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.notes-input label i {
+    color: #2563eb;
+    margin-right: 6px;
+}
+
+.notes-input textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #334155;
+    resize: vertical;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+    background: white;
+}
+
+.notes-input textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.result-content h2 {
+    color: #1e3a8a;
+    margin: 20px 0 10px;
+    font-size: 1.3rem;
+}
+
+.result-content ul {
+    padding-left: 20px;
+    margin: 8px 0;
+}
+
+.result-content li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.result-content strong {
+    color: #1e3a8a;
+}
+
+.plans-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.plan-card {
+    background: var(--card-bg, #fff);
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.plan-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    cursor: pointer;
+}
+
+.plan-card-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.plan-card-header .plan-date {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.plan-card-body {
+    padding: 20px;
+    display: none;
+}
+
+.plan-card-body.open { display: block; }
+
+.toggle-icon { transition: transform 0.3s; }
+.toggle-icon.open { transform: rotate(180deg); }
+
+.empty-plans {
+    text-align: center;
+    padding: 60px 20px;
+    color: #94a3b8;
+}
+
+.empty-plans i {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.plan-number {
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.day-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.day-header {
+    color: white;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.day-body {
+    padding: 12px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.session-item {
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.btn-spaced {
+    margin-top: 16px;
+}
+
+.session-item strong {
+    display: block;
+    color: #1e3a8a;
+    font-size: 0.88rem;
+    margin-bottom: 3px;
+}
+
+.session-hours {
+    font-size: 0.82rem;
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.session-item p {
+    font-size: 0.76rem;
+    color: #94a3b8;
+    margin: 4px 0 0;
+}

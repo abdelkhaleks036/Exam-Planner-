@@ -28,112 +28,7 @@ $plans = $stmt->fetchAll();
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/generate_plan.css">
-    <style>
-        .plans-list { display: flex; flex-direction: column; gap: 24px; margin-top: 20px; }
-
-        .plan-card {
-            background: var(--card-bg, #fff);
-            border-radius: 16px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-            overflow: hidden;
-        }
-
-        .plan-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 20px;
-            background: linear-gradient(135deg, #1e3a8a, #2563eb);
-            color: white;
-            cursor: pointer;
-        }
-
-        .plan-card-header h3 {
-            margin: 0;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .plan-card-header .plan-date {
-            font-size: 0.85rem;
-            opacity: 0.85;
-        }
-
-        .plan-card-body {
-            padding: 20px;
-            display: none;
-        }
-
-        .plan-card-body.open { display: block; }
-
-        .toggle-icon { transition: transform 0.3s; }
-        .toggle-icon.open { transform: rotate(180deg); }
-
-        .empty-plans {
-            text-align: center;
-            padding: 60px 20px;
-            color: #94a3b8;
-        }
-
-        .empty-plans i { font-size: 3rem; margin-bottom: 16px; display: block; }
-
-        .plan-number {
-            background: rgba(255,255,255,0.25);
-            border-radius: 50%;
-            width: 28px; height: 28px;
-            display: flex; align-items: center; justify-content: center;
-            font-weight: bold; font-size: 0.85rem;
-        }
-
-        /* Cards des jours */
-        .days-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-            gap: 14px;
-            margin-top: 16px;
-        }
-        .day-card { 
-            border-radius: 12px; 
-            overflow: hidden; 
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
-        }
-        .day-header { 
-            color: white; 
-            padding: 12px 16px; 
-            font-weight: 700; 
-            font-size: 0.9rem; 
-        }
-        .day-body { 
-            padding: 12px; 
-            background: #f8fafc; 
-            display: flex; 
-            flex-direction: column; 
-            gap: 8px; 
-        }
-        .session-item { 
-            background: white; 
-            border-radius: 8px; 
-            padding: 10px; 
-        }
-        .session-item strong { 
-            display: block; 
-            color: #1e3a8a; 
-            font-size: 0.88rem; 
-            margin-bottom: 3px; 
-        }
-        .session-hours { 
-            font-size: 0.82rem; 
-            color: #2563eb; 
-            font-weight: 700; 
-        }
-        .session-item p { 
-            font-size: 0.76rem; 
-            color: #94a3b8; 
-            margin: 4px 0 0; 
-        }
-    </style>
+    <link rel="stylesheet" href="css/ai.css">
 </head>
 <body>
     <aside class="sidebar" id="sidebar">
@@ -143,19 +38,15 @@ $plans = $stmt->fetchAll();
             </button>
         </div>
         <nav class="sidebar-nav">
-            <a href="dashboard.php"     class="nav-item"><i class="fas fa-th-large"></i><span>Tableau de bord</span></a>
-            <a href="calendar.php"      class="nav-item"><i class="fas fa-calendar-alt"></i><span>Calendrier</span></a>
+            <a href="dashboard.php"     class="nav-item"><i class="fa-solid fa-house"></i><span>Tableau de bord</span></a>
+           <!-- <a href="calendar.php"      class="nav-item"><i class="fas fa-calendar-alt"></i><span>Calendrier</span></a> 
             <a href="add_module.php"    class="nav-item"><i class="fas fa-plus-circle"></i><span>Nouveau module</span></a>
             <a href="modules.php"       class="nav-item"><i class="fas fa-list"></i><span>Tous les modules</span></a>
-            <a href="generate_report.php" class="nav-item"><i class="fas fa-file-alt"></i><span>Générer un rapport</span></a>
+            <a href="generate_report.php" class="nav-item"><i class="fas fa-file-alt"></i><span>Générer un rapport</span></a>-->
             <a href="generate_plan.php" class="nav-item"><i class="fas fa-magic"></i><span>Générer un plan</span></a>
             <a href="my_plans.php"      class="nav-item active"><i class="fas fa-history"></i><span>Mes plans</span></a>
         </nav>
-        <div class="sidebar-footer">
-            <a href="logout.php" class="logout-btn">
-                <i class="fas fa-sign-out-alt"></i><span>Déconnexion</span>
-            </a>
-        </div>
+
     </aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -226,7 +117,7 @@ $plans = $stmt->fetchAll();
                                                     <div class="session-item">
                                                         <strong><?= htmlspecialchars($s['module']) ?></strong>
                                                         <span class="session-hours"><?= $s['hours'] ?>h</span>
-                                                        <p><?= htmlspecialchars($s['tip']) ?></p>
+                                                        <p><?= htmlspecialchars($s['tip'] ?? $s['type'] ?? 'Révision') ?></p>
                                                     </div>
                                                 <?php endforeach; ?>
                                                 </div>
@@ -269,17 +160,32 @@ $plans = $stmt->fetchAll();
 
         const themeToggle = document.getElementById('themeToggle');
         const html = document.documentElement;
-        const icon = themeToggle.querySelector('i');
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        html.setAttribute('data-theme', savedTheme);
-        icon.className = savedTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        
+        if (themeToggle) {
+            const icon = themeToggle.querySelector('i');
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            html.setAttribute('data-theme', savedTheme);
+            if (icon) {
+                icon.className = savedTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+            }
 
-        themeToggle?.addEventListener('click', () => {
-            const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-            icon.className = next === 'light' ? 'fas fa-moon' : 'fas fa-sun';
-        });
+            themeToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                
+                // Animation du bouton
+                themeToggle.style.transform = 'rotate(360deg)';
+                setTimeout(() => {
+                    themeToggle.style.transform = 'rotate(0deg)';
+                }, 300);
+                
+                html.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+                if (icon) {
+                    icon.className = next === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+                }
+            });
+        }
     </script>
 </body>
 </html>

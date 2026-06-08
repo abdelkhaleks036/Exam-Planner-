@@ -1,12 +1,11 @@
 /* ============================================
    EXAM PLANNER DASHBOARD - MODERN STYLES
    ============================================ */
-
 :root {
-    --primary: #9a202c;
+    --primary: #4f46e5;
     --primary-dark: #4f46e5;
     --primary-light: #e0e7ff;
-    --secondary: #ec4899;
+    --secondary: #161616;
     --accent: #f59e0b;
     --success: #10b981;
     --warning: #f59e0b;
@@ -36,7 +35,7 @@
     --radius-md: 16px;
     --radius-lg: 20px;
     --radius-xl: 24px;
-    
+    --radius-full: 9999px;
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --sidebar-width: 280px;
 }
@@ -203,10 +202,6 @@ body {
     padding: 16px;
     border-top: 1px solid var(--border);
 }
-
-
-
-
 .logout-btn {
     display: flex;
     align-items: center;
@@ -238,7 +233,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(var(--bg-secondary), 0.8);
+background: color-mix(in srgb, var(--bg-secondary) 80%, transparent);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
     padding: 16px 32px;
@@ -1055,4 +1050,18 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--text-muted);
+}
+.logo-img {
+    height: 63px;
+    width: auto;
+    object-fit: contain;
+       border-radius:50%;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.logo-img-footer {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+       border-radius: 50%;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }

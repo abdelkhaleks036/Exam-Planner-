@@ -1,7 +1,4 @@
-<?php
-// index.php - Exam Planner Landing Page
-// No heavy logic needed, content is static / JS
-?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -14,14 +11,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
 </head>
 <body>
-    iehve[]
+  
     <!-- Navigation -->
     <nav class="navbar">
-                <div class="nav-container">
-            <a href="index.php" class="nav-logo">
-             <div class="logo-icon"></div>
-             <img src="packa.jpeg" alt="Réussie" class="logo-img">
-        </a>
+        <div class="nav-container">
+                <a href="index.php" class="nav-logo">
+              <div class="logo-icon"></div>
+                 <img src="logo1.jpeg" alt="Exam Planner" class="logo-img">
+                </a>
             <div class="nav-links">
                 <a href="#features" class="nav-link">Fonctionnalités</a>
                 <a href="#how-it-works" class="nav-link">Comment ça marche</a>
@@ -29,7 +26,7 @@
                 <a href="login.php" class="btn btn-ghost">Connexion</a>
                 <a href="register.php" class="btn btn-primary">Inscription</a>
             </div>
-            <button class="mobile-menu-btn" aria-label="Menu">
+            <button class="mobile-menu-btn" aria-label="Menu">    
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -37,41 +34,34 @@
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-bg">
-            <div class="gradient-orb orb-1"></div>
-            <div class="gradient-orb orb-2"></div>
-            <div class="gradient-orb orb-3"></div>
-        </div>
+        
         <div class="hero-container">
             <div class="hero-content">
                 <div class="hero-badge">
                     <span class="badge-dot"></span>
                     Nouveau : IA de répartition intelligente
                 </div>
+                
                 <h1 class="hero-title">
                     Organisez vos révisions<br>
                     <span class="gradient-text">comme un pro</span>
                 </h1>
+
                 <p class="hero-description">
                     Exam Planner transforme votre stress en stratégie. Visualisez votre temps, 
                     équilibrez vos matières et maximisez chaque minute de révision.
                 </p>
+
                 <div class="hero-actions">
                     <a href="register.php" class="btn btn-primary btn-lg">
                         Commencer gratuitement
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line><!-- pour la flèche -->
                             <polyline points="12 5 19 12 12 19"></polyline>
                         </svg>
-                    </a>
-                    <!-- <a href="#demo" class="btn btn-outline btn-lg">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polygon points="10 8 16 12 10 16 10 8"></polygon>
-                        </svg>
-                        Voir la démo
-                    </a>-->
+                    </a>    
                 </div>
+
                 <div class="hero-stats">
                     <div class="stat">
                         <span class="stat-value">92%</span>
@@ -275,9 +265,11 @@
                             <polyline points="10 9 9 9 8 9"></polyline>
                         </svg>
                     </div>
+
                     <h3>Planification proactive</h3>
                     <p>Recevez un agenda optimisé avec rappels et ajustements en temps réel.</p>
                 </div>
+
             </div>
         </div>
     </section>
@@ -305,31 +297,32 @@
             </div>
         </div>
     </section>
-
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                        <a href="index.php" class="nav-logo">
-             <div class="logo-icon"></div>
-             <img src="packa.jpeg" alt="Réussie" class="logo-img">
-        </a>
+                    <a href="index.php" class="nav-logo">
+                        <div class="logo-icon"></div>
+                        <img src="logo1.jpeg" alt="Exam Planner" class="logo-img">
+                     </a>
                     <p>Organisez, répartissez, réussissez.</p>
                 </div>
-               <!-- <div class="footer-links">
-                    <a href="#">Mentions légales</a>
-                    <a href="#">Confidentialité</a>
-                    <a href="#">Contact</a>
-                </div> -->
-            </div>
             <div class="footer-bottom">
                 <p> Exam Planner. Tous droits réservés.</p>
             </div>
         </div>
     </footer>
+<script>
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
 
+    mobileMenuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        mobileMenuBtn.classList.toggle('open');
+    });
+</script>
    
-    </script>
+   
 </body>
 </html>

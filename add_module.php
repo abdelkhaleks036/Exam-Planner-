@@ -52,20 +52,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="page-container">
         <!-- Sidebar -->
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <a href="dashboard.php" class="sidebar-brand">
-                    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="brand-text">
-                        <span class="brand-title">ExamPlanner</span>
-                    </div>
-                </a>
-            </div>
+        <div class="sidebar-header">
+            <a href="dashboard.php" class="nav-logo">
+                <div class="logo-icon"></div>
+                <img src="logo1.jpeg" alt="Exam Planner" class="logo-img">
+            </a>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Fermer le menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
             <nav class="sidebar-nav">
-                <a href="dashboard.php" class="nav-item"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
-                <a href="add_module.php" class="nav-item active"><i class="fas fa-plus-circle"></i><span>Nouveau module</span></a>
-                <a href="modules.php" class="nav-item"><i class="fas fa-list"></i><span>Tous les modules</span></a>
-                <a href="logout.php" class="nav-item logout"><i class="fas fa-sign-out-alt"></i><span>Déconnexion</span></a>
+                <a href="dashboard.php" class="nav-item"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+                <a href="add_module.php" class="nav-item active"><i class="fa-solid fa-plus-circle"></i><span>Nouveau module</span></a>
+                
+                
             </nav>
+            
         </aside>
 
         <!-- Main -->
@@ -169,6 +171,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         document.getElementById('menuToggle').addEventListener('click', () => {
             document.querySelector('.sidebar').classList.toggle('active');
         });
+
+        document.getElementById('sidebarClose').addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.remove('active');
+        });
     </script>
 </body>
-</html>
+</html> 

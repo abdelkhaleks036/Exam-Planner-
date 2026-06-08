@@ -21,6 +21,7 @@ $avgProgress = 0;
 $nextExam = null;
 $daysUntilExam = null;
 
+
 if ($totalModules > 0) {
     $sumProgress = array_sum(array_column($modules, 'progress'));
     $avgProgress = round($sumProgress / $totalModules);
@@ -50,45 +51,25 @@ $highPriority = count(array_filter($modules, fn($m) => $m['career_importance'] =
 </head>
 <body>
     <!-- Sidebar Navigation -->
+   <!-- Sidebar Navigation -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-                    <!-- <a href="index.php" class="nav-logo">
-             <div class="logo-icon"></div>
-             <img src="packa.jpeg" alt="Réussie" class="logo-img">
-        </a>-->
+            <a href="dashboard.php" class="nav-logo">
+                <div class="logo-icon"></div>
+                <img src="logo1.jpeg" alt="Exam Planner" class="logo-img">
+            </a>
             <button class="sidebar-close" id="sidebarClose" aria-label="Fermer le menu">
                 <i class="fas fa-times"></i>
             </button>
         </div>
 
         <nav class="sidebar-nav">
-            <a href="dashboard.php" class="nav-item active">
-                <i class="fas fa-th-large"></i>
-                <span>Tableau de bord</span>
-            </a>
-            <a href="calendar.php" class="nav-item">
-                <i class="fas fa-calendar-alt"></i>
-                <span>Calendrier</span>
-            </a>
-        
-            <a href="add_module.php" class="nav-item">
-                <i class="fas fa-plus-circle"></i>
-                <span>Nouveau module</span>
-            </a>
-            <a href="modules.php" class="nav-item">
-                <i class="fas fa-list"></i>
-                <span>Tous les modules</span>
-            </a>
-            <a href="generate_report.php" class="nav-item">
-                <i class="fas fa-file-alt"></i>
-                <span>Générer un plan</span>
-            </a>
-          
-          
+            <a href="dashboard.php" class="nav-item active"><i class="fa-solid fa-house"></i><span>Tableau de bord</span></a>
+           <a href="generate_plan.php" class="nav-item"><i class="fas fa-magic"></i><span>Générer un plan</span></a>
+            <a href="my_plans.php" class="nav-item"><i class="fas fa-history"></i><span>Mes plans</span></a>
         </nav>
 
         <div class="sidebar-footer">
-         
             <a href="logout.php" class="logout-btn">
                 <i class="fas fa-sign-out-alt"></i>
                 <span>Déconnexion</span>
@@ -98,7 +79,30 @@ $highPriority = count(array_filter($modules, fn($m) => $m['career_importance'] =
 
     <!-- Overlay pour mobile -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+<script>
+window.addEventListener("load", () => {
+    document.getElementById("loader").style.display = "none";
+});
+</script>
+   <!-- RIGHT FLOAT MENU -->
+    <div class="right-float-menu">
 
+        <a href="profile.php" class="float-btn">
+            <i class="fas fa-user"></i>
+        </a>
+
+        <button id="themeToggleFloat" class="float-btn">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <a href="logout.php" class="float-btn danger">
+            <i class="fas fa-right-from-bracket"></i>
+        </a>
+
+    </div>
     <!-- Main Content -->
     <main class="main-content">
         <!-- Top Header -->
@@ -112,9 +116,7 @@ $highPriority = count(array_filter($modules, fn($m) => $m['career_importance'] =
                 </div>
             </div>
             <div class="header-right">
-                <button class="header-btn" id="themeToggle" aria-label="Changer de thème">
-                    <i class="fas fa-moon"></i>
-                </button>
+                <button class="header-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
                 
                 <div class="header-user">
                     <div class="header-avatar"><?= strtoupper(substr($user_name, 0, 1)) ?></div>
@@ -133,7 +135,7 @@ $highPriority = count(array_filter($modules, fn($m) => $m['career_importance'] =
                 </div>
                 <div class="welcome-actions">
                     <a href="add_module.php" class="btn btn-primary">
-                        <i class="fas fa-plus"></i>
+                        <i class="fa-solid fa-plus"></i>
                         Ajouter un module
                     </a>
                      <a href="generate_plan.php" class="btn btn-primary">
@@ -334,119 +336,122 @@ $highPriority = count(array_filter($modules, fn($m) => $m['career_importance'] =
         </div>
     </main>
 
-    <script>
-        // Sidebar Toggle
-        const sidebar = document.getElementById('sidebar');
-        const sidebarOverlay = document.getElementById('sidebarOverlay');
-        const menuToggle = document.getElementById('menuToggle');
-        const sidebarClose = document.getElementById('sidebarClose');
+<script>
+// ============================================
+    // LOADER
+    // ============================================
+    window.addEventListener("load", () => {
+        const loader = document.getElementById("loader");
+        if (loader) loader.style.display = "none";
+    });
 
-        function openSidebar() {
-            sidebar.classList.add('active');
-            sidebarOverlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
+    // ============================================
+    // SIDEBAR TOGGLE
+    // ============================================
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebarClose = document.getElementById('sidebarClose');
 
-        function closeSidebar() {
-            sidebar.classList.remove('active');
-            sidebarOverlay.classList.remove('active');
-            document.body.style.overflow = '';
-        }
+    function openSidebar() {
+        if (sidebar) sidebar.classList.add('active');
+        if (sidebarOverlay) sidebarOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
 
-        menuToggle.addEventListener('click', openSidebar);
-        sidebarClose.addEventListener('click', closeSidebar);
-        sidebarOverlay.addEventListener('click', closeSidebar);
+    function closeSidebar() {
+        if (sidebar) sidebar.classList.remove('active');
+        if (sidebarOverlay) sidebarOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
 
-        // Theme Toggle
-        const themeToggle = document.getElementById('themeToggle');
-        const html = document.documentElement;
+    if (menuToggle) menuToggle.addEventListener('click', openSidebar);
+    if (sidebarClose) sidebarClose.addEventListener('click', closeSidebar);
+    if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+
+    // ============================================
+    // THEME TOGGLE (Dark / Light)
+    // ============================================
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    if (themeToggle) {
         const icon = themeToggle.querySelector('i');
 
         const savedTheme = localStorage.getItem('theme') || 'light';
         html.setAttribute('data-theme', savedTheme);
-        updateThemeIcon(savedTheme);
+        if (icon) icon.className = savedTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
 
-        themeToggle.addEventListener('click', () => {
-            const current = html.getAttribute('data-theme');  // ← ligne manquante
-    const next = current === 'light' ? 'dark' : 'light';  // ← ligne manquante
-           
+        themeToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            const current = html.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+
+            themeToggle.style.transform = 'rotate(360deg)';
+            setTimeout(() => { themeToggle.style.transform = 'rotate(0deg)'; }, 300);
+
             html.setAttribute('data-theme', next);
             localStorage.setItem('theme', next);
-            updateThemeIcon(next);
+            if (icon) icon.className = next === 'light' ? 'fas fa-moon' : 'fas fa-sun';
         });
+    }
 
-        function updateThemeIcon(theme) {
-            icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
-        }
+    // ============================================
+    // MODULE FILTERS
+    // ============================================
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const moduleCards = document.querySelectorAll('.module-card');
 
-        // Module Filters
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const moduleCards = document.querySelectorAll('.module-card');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
 
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                
-                const filter = btn.dataset.filter;
-                
-                moduleCards.forEach(card => {
-                    if (filter === 'all') {
-                        card.style.display = '';
-                        card.style.animation = 'fadeInUp 0.4s ease';
-                    } else if (filter === 'urgent' && card.dataset.urgent === '1') {
-                        card.style.display = '';
-                        card.style.animation = 'fadeInUp 0.4s ease';
-                    } else if (filter === 'upcoming' && card.dataset.upcoming === '1') {
-                        card.style.display = '';
-                        card.style.animation = 'fadeInUp 0.4s ease';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        });
+            const filter = btn.dataset.filter;
 
-        // Progress Bar Animation
-        const progressBars = document.querySelectorAll('.progress-bar');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const bar = entry.target;
-                    const width = bar.dataset.progress;
-                    bar.style.width = width + '%';
+            moduleCards.forEach(card => {
+                if (filter === 'all') {
+                    card.style.display = '';
+                    card.style.animation = 'fadeInUp 0.4s ease';
+                } else if (filter === 'urgent' && card.dataset.urgent === '1') {
+                    card.style.display = '';
+                    card.style.animation = 'fadeInUp 0.4s ease';
+                } else if (filter === 'upcoming' && card.dataset.upcoming === '1') {
+                    card.style.display = '';
+                    card.style.animation = 'fadeInUp 0.4s ease';
+                } else {
+                    card.style.display = 'none';
                 }
             });
-        }, { threshold: 0.5 });
+        });
+    });
 
-        progressBars.forEach(bar => observer.observe(bar));
-
-        // Close sidebar on window resize if open
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 1024) {
-                closeSidebar();
+    // ============================================
+    // PROGRESS BARS ANIMATION
+    // ============================================
+    const progressBars = document.querySelectorAll('.progress-bar');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const bar = entry.target;
+                bar.style.width = bar.dataset.progress + '%';
             }
         });
+    }, { threshold: 0.5 });
 
-        // Chatbase integration
-        <?php
-        // Get user data for Chatbase token
-        $stmt = $pdo->prepare("SELECT id, email FROM users WHERE id = ?");
-        $stmt->execute([$user_id]);
-        $user = $stmt->fetch();
-        
-        if ($user) {
-            $chatbaseToken = generateChatbaseToken($user);
-            echo "const chatbaseToken = '" . $chatbaseToken . "';";
-        }
-        ?>
-        
-        if (typeof chatbaseToken !== 'undefined') {
-            window.chatbase('identify', { token: chatbaseToken });
-        }
-    </script>
+    progressBars.forEach(bar => observer.observe(bar));
 
-    <!-- Chatbase Widget -->
+    // ============================================
+    // RESPONSIVE
+    // ============================================
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024) {
+            closeSidebar();
+        }
+    });
+</script>
+
+
    
 </body>
 </html>
